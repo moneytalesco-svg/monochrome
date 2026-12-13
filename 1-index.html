@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monochrome Café — Paris 3e</title>
+<style>
+  :root{
+    --ink:#0e0e0e; --paper:#f4f1ec; --mute:#8a857e; --line:#d8d2c8; --accent:#a8814f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.02}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* hero */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+        background:
+          radial-gradient(120% 80% at 70% 10%, #2a2724 0%, #141312 45%, #0b0b0b 100%);
+        color:#f4f1ec;padding:26px 0 34px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+        background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);opacity:.55}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b9b3a9}
+  .mark{width:34px;height:34px;border:1px solid #4a453f;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:15px;color:#e9e3d9}
+  .hero-mid{padding-top:6vh;padding-bottom:6vh}
+  .kicker{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#b9b3a9;margin-bottom:22px}
+  h1{font-size:clamp(46px,9vw,104px);color:#faf7f2}
+  h1 em{font-style:italic;color:#cdbfa8}
+  .lead{margin-top:26px;max-width:44ch;color:#c9c3b8;font-size:clamp(15px,1.6vw,18px)}
+  .hero-foot{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-end;justify-content:space-between;
+        border-top:1px solid #2b2823;padding-top:20px;font-size:13px;color:#a9a29a}
+  .hero-foot b{display:block;color:#f0ece5;font-weight:500;letter-spacing:.02em}
+  .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #3b3630;border-radius:999px;padding:9px 16px;
+        font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#e6e0d6;text-decoration:none}
+  .dot{width:6px;height:6px;border-radius:50%;background:#7ec08a;box-shadow:0 0 0 3px rgba(126,192,138,.15)}
+
+  /* sections */
+  section{padding:96px 0}
+  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:20px}
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+  .big{font-size:clamp(26px,3.4vw,40px);max-width:22ch}
+  .body p+p{margin-top:16px}
+  .body{color:#3b3733;max-width:46ch}
+  .rule{height:1px;background:var(--line);margin:56px 0}
+
+  .menu{border-top:1px solid var(--line)}
+  .item{display:flex;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .item h3{font-size:22px}
+  .item span{color:var(--mute);font-size:13px;letter-spacing:.02em}
+  .note{font-size:12px;color:var(--mute);margin-top:18px;letter-spacing:.02em}
+
+  .infos{background:#0e0e0e;color:#efeae1}
+  .infos .eyebrow{color:#8d877e}
+  .infos .ph{background:#2b2620;color:#c9b389}
+  .igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .igrid h3{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#8d877e;font-family:inherit;margin-bottom:14px}
+  .igrid p{font-size:17px;color:#efeae1}
+  .igrid a{text-decoration:none;border-bottom:1px solid #3a352f;padding-bottom:2px}
+  footer{padding:30px 0 44px;background:#0e0e0e;color:#6f6961;font-size:12px;letter-spacing:.06em;border-top:1px solid #221f1b}
+  .ph{background:#efe6d2;color:#7a6a45;border-radius:4px;padding:1px 6px;font-size:.86em}
+  @media(max-width:620px){ .hide-sm{display:none} .top{justify-content:space-between} .hero-mid{padding-top:2vh;padding-bottom:4vh} }
+  @media(max-width:820px){
+    .two{grid-template-columns:1fr;gap:34px}
+    .igrid{grid-template-columns:1fr;gap:28px}
+    section{padding:68px 0}
+    .hero-foot{gap:18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap top">
+    <span>Paris 3<sup>e</sup> — Rue Chapon</span>
+    <span class="mark">M</span>
+    <span class="hide-sm">Café de spécialité</span>
+  </div>
+
+  <div class="wrap hero-mid">
+    <div class="kicker">Torréfaction de spécialité — Paris 3<sup>e</sup></div>
+    <h1>Mono<br><em>chrome</em></h1>
+    <p class="lead">Un comptoir, deux moulins, et le silence du Marais le matin. Torréfaction de spécialité servie sans cérémonie.</p>
+  </div>
+
+  <div class="wrap hero-foot">
+    <div><b>26 rue Chapon</b>75003 Paris</div>
+    <div><b>+33 6 01 42 26 92</b>Sur place &amp; à emporter</div>
+    <div><b>5,0 ★</b>Noté sur Google</div>
+    <a class="pill" href="https://www.instagram.com/monochrome.paris" target="_blank" rel="noopener"><span class="dot"></span>Instagram</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="eyebrow">Le lieu</div>
+        <h2 class="big">Un café qui ne crie pas plus fort que son espresso.</h2>
+      </div>
+      <div class="body">
+        <p>Monochrome, c'est une adresse de quartier tenue par des gens qui parlent peu et torréfient bien. Pas de carte à rallonge, pas de musique trop forte : une machine, une balance, et le temps qu'il faut.</p>
+        <p>Le comptoir fait six places. Le reste se passe dehors, sur le trottoir de la rue Chapon, quand le Marais se réveille.</p>
+        <p class="note">Texte de présentation — à remplacer par vos mots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Le comptoir</div>
+    <div class="menu">
+      <div class="item"><div><h3>Espresso</h3><span>Torréfaction de spécialité, rotation mensuelle</span></div></div>
+      <div class="item"><div><h3>Flat white</h3><span>Lait entier, texture soyeuse</span></div></div>
+      <div class="item"><div><h3>Filtre — V60</h3><span>Origine unique, mouture à la commande</span></div></div>
+      <div class="item"><div><h3>Matcha latte</h3><span>Matcha cérémonial</span></div></div>
+      <div class="item"><div><h3>Pâtisserie du jour</h3><span>Selon arrivage</span></div></div>
+    </div>
+    <p class="note">Carte de démonstration — les prix et les produits définitifs sont les vôtres.</p>
+  </div>
+</section>
+
+<section class="infos">
+  <div class="wrap">
+    <div class="eyebrow">Infos pratiques</div>
+    <div class="igrid">
+      <div>
+        <h3>Adresse</h3>
+        <p>26 rue Chapon<br>75003 Paris</p>
+        <p style="margin-top:14px"><a href="https://maps.google.com/?q=26+Rue+Chapon+75003+Paris" target="_blank" rel="noopener">Itinéraire →</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="tel:+33601422692">+33 6 01 42 26 92</a></p>
+        <p style="margin-top:14px"><a href="https://www.instagram.com/monochrome.paris" target="_blank" rel="noopener">@monochrome.paris</a></p>
+      </div>
+      <div>
+        <h3>Horaires</h3>
+        <p style="color:#8d877e">Horaires à confirmer</p>
+        <p style="margin-top:14px;color:#8d877e;font-size:14px">Ouvert le matin</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Maquette non commandée — réalisée par Taoufik Dellal. Aucune affiliation avec l'établissement.</div>
+</footer>
+
+</body>
+</html>
